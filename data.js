@@ -174,7 +174,7 @@ export const PRODUCT_INTROS = {
       '开启终端代理（HTTP/SOCKS5）与规则分流，确保 CLI 与桌面端都能正常连通',
       '固定使用同一地区节点登录 Claude 与 ChatGPT，降低频繁切换 IP 引发的风控'
     ],
-    command: 'export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890'
+    command: ''
   }
 };
 

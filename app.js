@@ -276,13 +276,17 @@ function openProductSheet(productKey) {
       </table>
     </div>
 
-    <div class="sheet-card">
+    ${
+      prod.command
+        ? `<div class="sheet-card">
       <h4>常用配置 / 安装命令</h4>
       <div class="code-box">
         <code>${prod.command}</code>
         <button class="copy-cmd-btn" type="button" data-copy="${prod.command}">复制</button>
       </div>
-    </div>
+    </div>`
+        : ''
+    }
 
     <div class="sheet-card">
       <h4>标准落地流程</h4>
