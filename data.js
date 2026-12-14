@@ -5,16 +5,18 @@ export const PRICING_PLANS = [
   {
     id: 'codex-claude',
     badge: 'AI 编程安装',
-    name: 'Claude & Codex 安装',
-    subtitle: 'OpenAI Codex + Anthropic Claude 双端安装落地',
+    name: 'Claude & Codex 等主流 AI 安装',
+    subtitle: '主流 AI 模型一站式安装与全平台配置落地',
+    models: ['Claude', 'Codex', 'Gemini', 'Grok', 'Manus', 'Grok Bot'],
+    note: '市面主流 AI 模型基本均可安装落地，支持手机与电脑全平台配置（iOS / Android / Mac / Windows）。',
     price: '¥88',
     unit: '/ 套',
     tag: '最受欢迎入门项',
     featured: false,
     accent: 'dark',
     features: [
-      'OpenAI Codex（Mac / Windows）完整安装与调试',
-      'Anthropic Claude / Claude Code 完整安装与配置',
+      'Claude、Codex、Gemini、Grok、Manus、Grok Bot 等主流 AI 安装与调试',
+      '覆盖手机端（iPhone / 安卓）与电脑端（Mac / Windows）全平台配置',
       '终端环境、登录校验与项目目录安全权限设置',
       '内置完整《Codex 与美区 Apple ID 使用说明》'
     ]
@@ -39,17 +41,18 @@ export const PRICING_PLANS = [
   {
     id: 'all-in-one',
     badge: 'Full Power 推荐 · 立省 ¥58',
-    name: 'Codex & Claude + 虚拟卡万事达',
-    subtitle: 'AI 安装 + 万事达卡全套一步到位（原价 ¥276）',
+    name: '主流 AI 模型 + 万事达',
+    subtitle: '主流 AI 安装 + 万事达卡一步到位（原价 ¥276）',
+    models: ['Claude', 'Codex', 'Gemini', 'Grok', 'Manus', 'Grok Bot'],
     price: '¥218',
     unit: '/ 全套',
     tag: '全套一步到位 · 性价比最高',
     featured: true,
     accent: 'mint',
     features: [
-      '包含 Claude & Codex 全部安装与运行环境调试',
-      '包含虚拟卡万事达全流程注册、充值与绑卡指导',
-      '附赠 Gemini 安装指导与多模型切换建议',
+      '包含 Claude、Codex、Gemini、Grok、Manus、Grok Bot 等主流 AI 安装与调试',
+      '支持手机与电脑全平台配置，附多模型切换与实用建议',
+      '包含虚拟卡万事达全流程注册、充值与海外订阅绑卡指导',
       '全程不索要密码/验证码，一对一售后答疑支持'
     ]
   },
@@ -103,7 +106,7 @@ export const PRODUCT_INTROS = {
     highlights: [
       { label: '适用平台', value: 'macOS (Apple Silicon / Intel) & Windows' },
       { label: '登录方式', value: '使用本人 ChatGPT 账号安全登录' },
-      { label: '安装收费', value: '与 Claude 合并打包仅 ¥88（含调试）' }
+      { label: '安装收费', value: '主流 AI 安装套餐仅 ¥88（含调试，手机/电脑均支持）' }
     ],
     quickSteps: [
       '准备受支持的 Mac 或 Windows 电脑及稳定合规的 VPN 网络环境',
@@ -124,7 +127,7 @@ export const PRODUCT_INTROS = {
     highlights: [
       { label: '适用平台', value: 'macOS / Windows (原生或 WSL) / Linux' },
       { label: '登录方式', value: 'Claude Pro / Max 订阅账号或 Anthropic Console' },
-      { label: '安装收费', value: '与 Codex 合并打包仅 ¥88（含调试）' }
+      { label: '安装收费', value: '主流 AI 安装套餐仅 ¥88（含调试，手机/电脑均支持）' }
     ],
     quickSteps: [
       '确保本机已安装 Node.js 18+ 及 Git 环境，开启稳定 VPN 网络',
@@ -309,7 +312,7 @@ export const TUTORIALS = {
   },
   mastercard: {
     id: 'mastercard',
-    badge: '虚拟卡 · ¥188 专项 / ¥248 组合',
+    badge: '虚拟卡 · ¥188 专项 / ¥218 组合',
     title: '万事达卡注册充值教程',
     subtitle: '海外订阅与 API 扣款专用 Mastercard 注册、实名、充值与绑卡全流程',
     summary: '需要在网页端直接订阅 ChatGPT Plus / Claude Pro，或充值 OpenAI / Anthropic / Google API 额度时，一张支持 USD 结算的万事达卡（Mastercard）是最灵活的方案。',

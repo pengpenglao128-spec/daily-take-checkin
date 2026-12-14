@@ -46,6 +46,20 @@ function renderPricing() {
     const sheetSpec = plan.actionSheet || `plan:${plan.id}`;
     const ctaText = plan.ctaLabel || (plan.price === '配套开通' ? '查看详情' : '选择此项目');
 
+    const modelsMarkup =
+      Array.isArray(plan.models) && plan.models.length
+        ? `<div class="pricing-models-row" aria-label="支持的主流 AI 模型">
+            ${plan.models.map((m) => `<span class="pricing-model-chip">${m}</span>`).join('')}
+          </div>`
+        : '';
+
+    const noteMarkup = plan.note
+      ? `<div class="pricing-note-box">
+           <span class="pricing-note-dot" aria-hidden="true">✦</span>
+           <span>${plan.note}</span>
+         </div>`
+      : '';
+
     return `
       <article class="pricing-card ${cardClass}" data-sheet="${sheetSpec}" tabindex="0" role="button" aria-label="${plan.name}">
         <div class="pricing-top">
@@ -59,9 +73,11 @@ function renderPricing() {
             <span class="pricing-unit">${plan.unit}</span>
           </div>
         </div>
+        ${modelsMarkup}
         <ul class="pricing-features">
           ${plan.features.map((f) => `<li>${f}</li>`).join('')}
         </ul>
+        ${noteMarkup}
         <div class="pricing-cta-row">
           <span class="pricing-tag">${plan.tag}</span>
           <button class="pricing-btn" type="button">${ctaText}</button>
@@ -336,6 +352,19 @@ function openFeishuSheet() {
 function openPlanSheet(planId) {
   const plan = PRICING_PLANS.find((p) => p.id === planId) || PRICING_PLANS[2];
 
+  const sheetModelsMarkup =
+    Array.isArray(plan.models) && plan.models.length
+      ? `<div class="sheet-models-row">
+          ${plan.models.map((m) => `<span class="sheet-model-chip">${m}</span>`).join('')}
+        </div>`
+      : '';
+
+  const sheetNoteMarkup = plan.note
+    ? `<div class="doc-callout" style="background:rgba(242,228,0,0.12);border-color:rgba(242,228,0,0.34);color:#fff9c2;">
+        <strong>✨ 全平台支持说明：</strong>${plan.note}
+      </div>`
+    : '';
+
   const html = `
     <div class="sheet-card" style="background:linear-gradient(145deg,#eef6f1,#c4e1d1);color:#09090b;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
@@ -344,7 +373,10 @@ function openPlanSheet(planId) {
       </div>
       <h4 style="color:#09090b;margin-bottom:4px;">${plan.name}</h4>
       <p style="margin:0;font-size:13px;opacity:0.72;">${plan.subtitle}</p>
+      ${sheetModelsMarkup}
     </div>
+
+    ${sheetNoteMarkup}
 
     <div class="sheet-card">
       <h4>服务包含内容</h4>
@@ -374,7 +406,7 @@ function openPlanSheet(planId) {
       <strong>🔐 安全承诺：</strong>全程采用屏幕指导或标准文档交付，<strong>绝不索要您的账号密码、短信验证码或支付密码</strong>。
     </div>
 
-    <button class="hig-primary-btn" type="button" data-copy="导师你好，我已确认选择【${plan.name}（${plan.price}）】，准备在微信转账支付，我的设备是：Mac/Windows">
+    <button class="hig-primary-btn" type="button" data-copy="导师你好，我已确认选择【${plan.name}（${plan.price}）】，准备在微信转账支付，我的设备是：手机 / Mac / Windows">
       复制项目确认信息发给导师
     </button>
   `;
@@ -386,8 +418,8 @@ function openQuickActionSheet() {
   const html = `
     <p class="sheet-summary">快捷直达核心收费项目与 App 内置说明教程：</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <button class="hig-primary-btn" type="button" data-sheet="plan:all-in-one">✨ ¥218 全套组合（Codex + Claude + 万事达卡）</button>
-      <button class="hig-secondary-btn" type="button" data-sheet="plan:codex-claude">⚡ ¥88 Claude &amp; Codex 安装服务</button>
+      <button class="hig-primary-btn" type="button" data-sheet="plan:all-in-one">✨ ¥218 全套组合（主流 AI 模型 + 万事达）</button>
+      <button class="hig-secondary-btn" type="button" data-sheet="plan:codex-claude">⚡ ¥88 主流 AI 模型安装（Claude / Codex / Gemini 等）</button>
       <button class="hig-secondary-btn" type="button" data-sheet="plan:mastercard">💳 ¥188 虚拟卡万事达开通服务</button>
       <button class="hig-secondary-btn" type="button" data-sheet="product:vpn">🌐 VPN 稳定网络服务配置</button>
       <button class="hig-secondary-btn" type="button" data-sheet="tutorial:giftcard">🎁 免费阅读：美区礼品卡充值教程</button>
