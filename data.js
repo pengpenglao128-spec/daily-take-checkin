@@ -7,7 +7,7 @@ export const PRICING_PLANS = [
     badge: 'AI 编程安装',
     name: 'Claude & Codex 等主流 AI 安装',
     subtitle: '主流 AI 模型一站式安装与全平台配置落地',
-    models: ['Claude', 'Codex', 'Gemini', 'Grok', 'Manus', 'Grok Bot'],
+    models: ['Claude', 'Codex', 'Gemini', 'Grok', 'Muse', 'Grok Bot'],
     note: '市面主流 AI 模型基本均可安装落地，支持手机与电脑全平台配置（iOS / Android / Mac / Windows）。',
     price: '¥88',
     unit: '/ 套',
@@ -15,7 +15,7 @@ export const PRICING_PLANS = [
     featured: false,
     accent: 'dark',
     features: [
-      'Claude、Codex、Gemini、Grok、Manus、Grok Bot 等主流 AI 安装与调试',
+      'Claude、Codex、Gemini、Grok、Muse、Grok Bot 等主流 AI 安装与调试',
       '覆盖手机端（iPhone / 安卓）与电脑端（Mac / Windows）全平台配置',
       '终端环境、登录校验与项目目录安全权限设置',
       '内置完整《Codex 与美区 Apple ID 使用说明》'
@@ -43,14 +43,14 @@ export const PRICING_PLANS = [
     badge: 'Full Power 推荐 · 立省 ¥58',
     name: '主流 AI 模型 + 万事达',
     subtitle: '主流 AI 安装 + 万事达卡一步到位（原价 ¥276）',
-    models: ['Claude', 'Codex', 'Gemini', 'Grok', 'Manus', 'Grok Bot'],
+    models: ['Claude', 'Codex', 'Gemini', 'Grok', 'Muse', 'Grok Bot'],
     price: '¥218',
     unit: '/ 全套',
     tag: '全套一步到位 · 性价比最高',
     featured: true,
     accent: 'mint',
     features: [
-      '包含 Claude、Codex、Gemini、Grok、Manus、Grok Bot 等主流 AI 安装与调试',
+      '包含 Claude、Codex、Gemini、Grok、Muse、Grok Bot 等主流 AI 安装与调试',
       '支持手机与电脑全平台配置，附多模型切换与实用建议',
       '包含虚拟卡万事达全流程注册、充值与海外订阅绑卡指导',
       '全程不索要密码/验证码，一对一售后答疑支持'
