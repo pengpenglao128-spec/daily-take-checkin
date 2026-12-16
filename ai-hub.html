@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Codex · Claude · Gemini 安装中心与使用指南</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ebe300'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="studio-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Luxury Apple Keynote-Grade Opening Curtain (高级开场 UI) -->
+    <div class="opening-splash" id="openingSplash" aria-hidden="true">
+      <div class="splash-aurora"></div>
+      <div class="splash-grid-sheen"></div>
+      <div class="splash-stage">
+        <div class="splash-kicker-badge">
+          <span class="splash-pulse-dot"></span>
+          <span>导师一对一辅导 · STUDIO EDITION</span>
+        </div>
+
+        <div class="splash-glass-crest">
+          <div class="splash-ring splash-ring-outer"></div>
+          <div class="splash-ring splash-ring-inner"></div>
+          <div class="splash-logos-cluster">
+            <div class="splash-icon-tile tile-1">
+              <img src="./assets/logos/codex.png" alt="" />
+            </div>
+            <div class="splash-icon-tile tile-2">
+              <img src="./assets/logos/claude.png" alt="" />
+            </div>
+            <div class="splash-icon-tile tile-3">
+              <img src="./assets/logos/gemini.png" alt="" />
+            </div>
+            <div class="splash-icon-tile tile-4">
+              <img src="./assets/logos/openai.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="splash-headline">AI 安装中心</div>
+        <div class="splash-subline">CODEX · CLAUDE · GEMINI · VIP SUITE</div>
+
+        <div class="splash-progress-track">
+          <div class="splash-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fireworks & Confetti (礼花) Celebration Particle Canvas -->
+    <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- 1:1 Reference Vibrant Yellow Geometric Wallpaper -->
+    <div class="geometric-wallpaper" aria-hidden="true">
+      <svg viewBox="0 0 430 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgYellowBase" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F2E400" />
+            <stop offset="52%" stop-color="#E4DE00" />
+            <stop offset="100%" stop-color="#C8D90E" />
+          </linearGradient>
+          <linearGradient id="yFacet1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFEA00" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#E7DE00" stop-opacity="0.82" />
+          </linearGradient>
+          <linearGradient id="yFacet2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D2DA08" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#B0CF14" stop-opacity="0.72" />
+          </linearGradient>
+          <linearGradient id="yFacet3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F6E600" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#DFDC04" stop-opacity="0.88" />
+          </linearGradient>
+          <linearGradient id="topBlackFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#000000" stop-opacity="1" />
+            <stop offset="25%" stop-color="#000000" stop-opacity="1" />
+            <stop offset="32%" stop-color="#000000" stop-opacity="0.88" />
+            <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <rect width="430" height="960" fill="url(#bgYellowBase)" />
+        <polygon points="0,235 260,280 135,545 0,495" fill="url(#yFacet1)" />
+        <polygon points="260,280 430,215 430,525 190,470" fill="url(#yFacet2)" />
+        <polygon points="0,495 205,460 300,745 0,790" fill="url(#yFacet3)" />
+        <polygon points="205,460 430,520 430,855 260,725" fill="#C9D80D" opacity="0.86" />
+        <polygon points="0,790 270,725 430,960 0,960" fill="#F2E200" opacity="0.94" />
+        <polygon points="325,630 430,565 430,960 250,960" fill="#9BC918" opacity="0.58" />
+        <polygon points="95,355 320,385 245,625 55,585" fill="#F9EC1A" opacity="0.46" />
+        <rect width="430" height="960" fill="url(#topBlackFade)" />
+      </svg>
+    </div>
+
+    <main class="app-scroll" id="appScroll">
+      <!-- Top Header Bar (1:1 with screenshot) -->
+      <header class="top-bar entrance-item" style="--delay: 0.08s">
+        <button class="brand-emblem-btn" id="brandHomeBtn" aria-label="返回顶部">
+          <svg class="mosaic-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="13" y="3" width="11" height="8" rx="4" transform="rotate(-12 13 3)" fill="#2AA4F4" />
+            <rect x="25" y="4" width="10" height="12" rx="5" transform="rotate(14 25 4)" fill="#F9A825" />
+            <rect x="4" y="10" width="9" height="12" rx="4.5" transform="rotate(24 4 10)" fill="#E53935" />
+            <rect x="16" y="13" width="8" height="16" rx="4" fill="#9CCC65" />
+            <rect x="33" y="15" width="8" height="11" rx="4" transform="rotate(-10 33 15)" fill="#FFCA28" />
+            <rect x="3" y="22" width="11" height="8" rx="4" transform="rotate(8 3 22)" fill="#FDD835" />
+            <rect x="25" y="24" width="11" height="9" rx="4.5" transform="rotate(18 25 24)" fill="#E53935" />
+            <rect x="8" y="31" width="10" height="8" rx="4" transform="rotate(-16 8 31)" fill="#1E88E5" />
+            <rect x="19" y="33" width="13" height="7" rx="3.5" transform="rotate(-8 19 33)" fill="#FF9800" />
+          </svg>
+          <span class="brand-wordmark">
+            <span class="brand-tutor-tag">一对一辅导</span>
+            <span class="brand-name">AI 安装中心</span>
+            <span class="brand-logos-mini" aria-label="OpenAI、Claude 与 Gemini 官方标识">
+              <img src="./assets/logos/openai.png" alt="OpenAI" class="mini-logo-img mini-logo-invert" />
+              <img src="./assets/logos/claude.png" alt="Claude" class="mini-logo-img" />
+              <img src="./assets/logos/gemini.png" alt="Gemini" class="mini-logo-img" />
+            </span>
+          </span>
+        </button>
+
+        <button class="full-power-btn" id="fullPowerBtn" aria-label="查看 Full Power 收费栏">
+          <svg class="spark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5" />
+          </svg>
+          <span>Full Power</span>
+        </button>
+      </header>
+
+      <!-- Pill Segmented Control -->
+      <nav class="segmented-control entrance-item" style="--delay: 0.16s" role="tablist" aria-label="主视图切换">
+        <div class="segmented-indicator" id="segmentedIndicator"></div>
+        <button class="seg-btn active" role="tab" aria-selected="true" data-tab="start" id="tabStart">
+          安装与收费
+        </button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-tab="recent" id="tabRecent">
+          使用说明
+        </button>
+      </nav>
+
+      <!-- TAB VIEW 1: Core Install (Codex + Claude + Horizontal Gemini) + Pricing + In-App Guides & VPN -->
+      <div class="tab-panel active" id="panelMain">
+        <!-- Section 1: Codex & Claude 2-Column + Gemini Horizontal Card -->
+        <section class="content-section" id="sectionCore">
+          <div class="section-header-row entrance-item" style="--delay: 0.22s">
+            <h2 class="section-label on-dark">AI 核心安装 · Tutorials</h2>
+            <button type="button" class="easter-link-pill" id="easterEggLink" aria-label="点击打开礼花界面彩蛋">
+              <span class="easter-dot">🎉</span>
+              <span>点击开启彩蛋</span>
+            </button>
+          </div>
+
+          <div class="card-grid-2">
+            <!-- Left White Card: Codex + Official OpenAI / Codex Logo -->
+            <article class="hero-card hero-card--white entrance-item" style="--delay: 0.28s" data-sheet="product:codex" tabindex="0" role="button" aria-label="查看 OpenAI Codex 安装与介绍">
+              <div class="hero-card-copy">
+                <span class="hero-brand-row">
+                  <img src="./assets/logos/openai.png" alt="OpenAI 官方 Logo" class="kicker-logo" />
+                  <span class="hero-kicker">OpenAI</span>
+                </span>
+                <h3 class="hero-title">安装<br />Codex</h3>
+                <span class="hero-pill">Mac / Win</span>
+              </div>
+              <div class="hero-visual hero-visual--codex" aria-hidden="true">
+                <img src="./assets/logos/codex.png" alt="Codex 官方 Logo" class="official-hero-logo official-hero-logo--codex" />
+              </div>
+            </article>
+
+            <!-- Right Frosted Mint Card: Claude + Official Claude Logo -->
+            <article class="hero-card hero-card--mint entrance-item" style="--delay: 0.35s" data-sheet="product:claude" tabindex="0" role="button" aria-label="查看 Anthropic Claude 安装与介绍">
+              <div class="hero-card-copy">
+                <span class="hero-kicker">Anthropic</span>
+                <h3 class="hero-title">安装<br />Claude</h3>
+                <span class="hero-pill">Claude Code</span>
+              </div>
+              <div class="hero-visual hero-visual--claude" aria-hidden="true">
+                <img src="./assets/logos/claude.png" alt="Claude 官方 Logo" class="official-hero-logo official-hero-logo--claude" />
+              </div>
+            </article>
+          </div>
+
+          <!-- Horizontal Gemini Install Card directly below Codex & Claude -->
+          <article class="gemini-horizontal-card entrance-item" style="--delay: 0.42s" data-sheet="product:gemini" tabindex="0" role="button" aria-label="查看 Google Gemini 安装与介绍">
+            <div class="gemini-h-left">
+              <div class="gemini-logo-wrap">
+                <img src="./assets/logos/gemini.png" alt="Google Gemini 官方 Logo" class="official-gemini-logo" />
+              </div>
+              <div class="gemini-h-copy">
+                <div class="gemini-h-kicker">Google · 多模态 CLI / 桌面</div>
+                <h3 class="gemini-h-title">安装 Gemini</h3>
+                <p class="gemini-h-sub">百万上下文代码分析 · Google 账号直连</p>
+              </div>
+            </div>
+            <span class="gemini-h-cta">查看安装 →</span>
+          </article>
+        </section>
+
+        <!-- Section 2: Exact Pricing Bar (收费栏) -->
+        <section class="content-section entrance-item" style="--delay: 0.49s" id="sectionPricing">
+          <div class="section-header-row">
+            <h2 class="section-label on-bright">安装与配套收费栏</h2>
+            <span class="section-badge-pill">透明定价 · 含售后指导</span>
+          </div>
+
+          <div class="pricing-stack" id="pricingStack">
+            <!-- Rendered by app.js from PRICING_PLANS -->
+          </div>
+        </section>
+
+        <!-- Section 3: Dark Matte 2-Col Cards (All rendered directly inside App!) -->
+        <section class="content-section" id="sectionGuides">
+          <div class="section-header-row">
+            <h2 class="section-label on-bright">App 内置说明与教程</h2>
+            <span class="section-hint on-bright">站内直读 · 无需跳转</span>
+          </div>
+
+          <div class="card-grid-2">
+            <!-- Dark Card 1: In-App Usage Guide (Former Feishu Doc) -->
+            <article class="dark-card" data-sheet="feishu" tabindex="0" role="button" aria-label="在 App 内阅读 Codex 与美区 Apple ID 使用说明">
+              <div class="dark-card-meta">内置文档 · 6大章节</div>
+              <h3 class="dark-card-title">使用说明</h3>
+              <div class="dark-card-stage">
+                <div class="stage-floor"></div>
+                <div class="artwork artwork--feishu" aria-hidden="true">
+                  <div class="art-doc-sheet">
+                    <div class="art-doc-badge">📘</div>
+                    <div class="art-doc-lines">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="art-floating-chip">App 内直读</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dark Card 2: VPN Network Service -->
+            <article class="dark-card" data-sheet="product:vpn" tabindex="0" role="button" aria-label="查看 VPN 网络服务配置">
+              <div class="dark-card-meta">网络服务 · 纯净节点</div>
+              <h3 class="dark-card-title">VPN 网络</h3>
+              <div class="dark-card-stage">
+                <div class="stage-floor"></div>
+                <div class="artwork artwork--vpn" aria-hidden="true">
+                  <div class="art-vpn-globe">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9.5" />
+                      <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
+                    </svg>
+                  </div>
+                  <div class="art-pay-tag">全平台 · 稳连 AI</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dark Card 3: Free Gift Card Tutorial -->
+            <article class="dark-card" data-sheet="tutorial:giftcard" tabindex="0" role="button" aria-label="免费查看美区 Apple 礼品卡充值教程">
+              <div class="dark-card-meta">免费教程 · 美区</div>
+              <h3 class="dark-card-title">礼品卡充值</h3>
+              <div class="dark-card-stage">
+                <div class="stage-floor"></div>
+                <div class="artwork artwork--giftcard" aria-hidden="true">
+                  <div class="art-gift-card">
+                    <span class="gift-apple"></span>
+                    <span class="gift-val">免费教程</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dark Card 4: Mastercard Tutorial -->
+            <article class="dark-card" data-sheet="tutorial:mastercard" tabindex="0" role="button" aria-label="查看万事达卡注册充值教程">
+              <div class="dark-card-meta">虚拟卡 · ¥188 开通</div>
+              <h3 class="dark-card-title">万事达卡教程</h3>
+              <div class="dark-card-stage">
+                <div class="stage-floor"></div>
+                <div class="artwork artwork--mastercard" aria-hidden="true">
+                  <div class="art-mc-card">
+                    <div class="mc-circles">
+                      <span class="mc-red"></span>
+                      <span class="mc-orange"></span>
+                    </div>
+                    <div class="mc-num">•••• 5329</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Horizontal Payment Overview Strip -->
+          <article class="payment-horizontal-card" data-sheet="tutorial:payment" tabindex="0" role="button" aria-label="打开完整 AI 订阅支付教程">
+            <div class="pay-h-left">
+              <div class="pay-h-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pay-h-kicker">支付总览 · 免税州 · 防拒付</div>
+                <h3 class="pay-h-title">支付教程与方案对比</h3>
+              </div>
+            </div>
+            <span class="pay-h-arrow">阅读 →</span>
+          </article>
+        </section>
+
+        <!-- In-App Quick Jump Banner to Full Embedded Usage Guide -->
+        <section class="content-section">
+          <div class="feishu-banner-card" id="openInlineDocsBanner" tabindex="0" role="button">
+            <div class="feishu-banner-top">
+              <span class="feishu-pill">已完整内置于本 App</span>
+              <span class="feishu-inline-tag">点击直接阅读全文 →</span>
+            </div>
+            <h3 class="feishu-banner-title">Codex 安装与美区 Apple ID 使用说明</h3>
+            <p class="feishu-banner-desc">
+              无需跳转外部链接：直接在 App 内查看四类账号区分、设备路线选择器、Codex 5步流程、安全原则与可勾选完成前自检清单。
+            </p>
+          </div>
+
+          <!-- High-Visibility Bottom Purchase & WeChat Transfer Notice (放在最下面、高显眼度) -->
+          <div class="purchase-notice-card" role="note" aria-label="微信支付与导师确认提示">
+            <div class="notice-header-row">
+              <div class="notice-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.5 4C5.36 4 2 6.84 2 10.35c0 1.99 1.09 3.77 2.8 4.94l-.7 2.11 2.45-1.23c.92.34 1.92.53 2.95.53.32 0 .64-.02.95-.05a5.5 5.5 0 0 1-.2-1.45c0-3.2 2.92-5.8 6.52-5.8.27 0 .54.02.8.05C16.95 6.32 13.55 4 9.5 4zm-2.3 5a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm4.6 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zM16.77 10.8c-3.16 0-5.73 2.18-5.73 4.86 0 2.68 2.57 4.86 5.73 4.86.78 0 1.53-.14 2.21-.39l1.87.94-.53-1.6c1.31-.9 2.18-2.26 2.18-3.81 0-2.68-2.57-4.86-5.73-4.86zm-1.85 3.9a.92.92 0 1 1 0-1.84.92.92 0 0 1 0 1.84zm3.7 0a.92.92 0 1 1 0-1.84.92.92 0 0 1 0 1.84z"/>
+                </svg>
+              </div>
+              <span class="notice-badge">重要提示 · 微信转账支付</span>
+            </div>
+            <p class="notice-text">
+              选择你要购买的项目，请在<span class="notice-em">微信上转账支付</span>，确认好你选择的项目，再跟你的导师说。
+            </p>
+            <div class="notice-steps-row">
+              <span>① 选定项目</span>
+              <span>→</span>
+              <span>② 微信转账</span>
+              <span>→</span>
+              <span>③ 告知导师</span>
+            </div>
+
+            <!-- Polished Mentor WeChat QR Showcase -->
+            <div class="wechat-qr-showcase" data-sheet="wechat-qr" tabindex="0" role="button" aria-label="点击放大导师微信二维码">
+              <div class="wechat-qr-frame">
+                <img src="./assets/wechat-qr.jpg" alt="导师专属微信二维码" class="wechat-qr-img" />
+              </div>
+              <div class="wechat-qr-info">
+                <span class="wechat-qr-kicker">导师专属微信 · 一对一办理</span>
+                <h4 class="wechat-qr-title">扫码添加导师微信</h4>
+                <p class="wechat-qr-desc">
+                  长按识别或微信扫一扫添加导师，确认所选项目并转账支付后，告知导师你的项目与设备型号（Mac / Windows），即刻安排专属配置。
+                </p>
+                <span class="wechat-qr-zoom-hint">点击放大高清二维码 ↗</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="legal-footnote">
+            原生 OpenAI、Codex、Claude 与 Gemini Logo 仅用于教学识别；商标和品牌权利归各自权利人所有。界面遵循 Apple Human Interface Guidelines (HIG) 规范。
+          </p>
+        </section>
+      </div>
+
+      <!-- TAB VIEW 2: Full In-App Usage Guide + Interactive Checklist (No External Jump) -->
+      <div class="tab-panel" id="panelDocs">
+        <section class="content-section">
+          <div class="docs-inline-container" id="docsInlineContainer">
+            <!-- Rendered natively inside App by app.js -->
+          </div>
+        </section>
+      </div>
+
+      <div class="nav-spacer" aria-hidden="true"></div>
+    </main>
+
+    <!-- Floating Glassmorphic Bottom Navigation Bar (1:1 from screenshot) -->
+    <nav class="floating-dock dock-entrance" aria-label="底部主导航">
+      <div class="dock-pill">
+        <button class="dock-btn active" data-dock="home" aria-label="首页">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z" />
+            <rect x="9" y="12" width="6" height="9" rx="1" />
+          </svg>
+        </button>
+        <button class="dock-btn" data-dock="pricing" aria-label="收费栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="14" height="12" rx="2.5" />
+            <path d="M7 18v1.5A1.5 1.5 0 0 0 8.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19.5 9H17" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="dock-fab" id="dockFab" aria-label="快捷入口或预约安装">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9.2" stroke-width="1.6" />
+          <path d="M12 8v8M8 12h8" />
+        </svg>
+      </button>
+
+      <div class="dock-pill">
+        <button class="dock-btn" data-dock="docs" aria-label="App 内使用说明">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v11.2a2.5 2.5 0 0 1-1.3 2.2L12 22l-6.7-3.1A2.5 2.5 0 0 1 4 16.7V5.5z" />
+            <path d="M8.5 9h7M8.5 13h5" />
+          </svg>
+        </button>
+        <button class="dock-btn" data-dock="tutorials" aria-label="教程与 VPN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="9.5" r="2.6" />
+            <path d="M7.2 18.2a5.5 5.5 0 0 1 9.6 0" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Apple HIG Modal Bottom Sheet -->
+    <div class="sheet-overlay" id="sheetOverlay" aria-hidden="true">
+      <div class="sheet-container" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-grabber-wrap">
+          <div class="sheet-grabber"></div>
+        </div>
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-kicker" id="sheetKicker"></div>
+            <h2 class="sheet-title" id="sheetTitle"></h2>
+          </div>
+          <button class="sheet-close-btn" id="sheetCloseBtn" aria-label="关闭窗口">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </div>
+
+    <!-- Interactive Fireworks & Confetti Easter Egg Modal (礼花彩蛋) -->
+    <div class="easter-modal-overlay" id="easterModalOverlay" aria-hidden="true">
+      <div class="easter-modal-card" role="dialog" aria-modal="true" aria-labelledby="easterModalTitle">
+        <button class="easter-modal-close" id="easterModalClose" aria-label="关闭彩蛋窗口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="easter-popper-emblem" aria-hidden="true">
+          <span class="popper-emoji">🎉</span>
+        </div>
+
+        <span class="easter-kicker">隐藏彩蛋 · CELEBRATION</span>
+        <h3 class="easter-title" id="easterModalTitle">发现一个惊喜彩蛋</h3>
+        <p class="easter-desc" id="easterModalDesc">
+          恭喜触发隐藏界面彩蛋！点击下方按钮，点亮满屏璀璨礼花与缤纷彩带飘落。
+        </p>
+
+        <div class="easter-actions">
+          <button class="easter-trigger-btn" id="triggerConfettiBtn" type="button">
+            <span>🎊 点进彩蛋 · 绽放礼花</span>
+          </button>
+          <div class="easter-sub-actions" id="easterSubActions" style="display:none;">
+            <button class="easter-mini-btn" id="burstMoreConfettiBtn" type="button">🎆 再放一轮礼花</button>
+            <button class="easter-mini-btn" id="keepAndReturnBtn" type="button">✨ 带着礼花逛页面</button>
+            <button class="easter-mini-btn easter-mini-btn--muted" id="stopConfettiBtn" type="button">收起礼花</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hig-toast" id="higToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
